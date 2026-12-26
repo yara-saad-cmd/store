@@ -1,12 +1,24 @@
 
+/* غلاف مسار الخطوات (مشترك بين العربة وتفاصيل الطلب والدفع) */
+.pg-title {
+  width: 100%;
+  margin-top: 40px;
+  padding: 30px 8px 8px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+}
+
 .page-location {
     display: flex;
     align-items: center;
     gap: 15px;
     font-size: 16px;
-    /* pointer-events: none;
-    cursor: default; */
   }
+
+
   @media (max-width: 550px){
     .page-location{
        display: none;
@@ -36,6 +48,5 @@
     font-size: 20px;
   }
 .step-label.step-disabled {
-  opacity: 0.5;
   cursor: not-allowed;
 }

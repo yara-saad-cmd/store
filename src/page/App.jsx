@@ -31,9 +31,10 @@ const Return = lazy(() => import("../page/About-This-Site/Return"))
 const ShippingDelivery = lazy(() => import("../page/About-This-Site/ShippingDelivery"))
 const Temsconditions = lazy(() => import("./About-This-Site/terms-conditions"))
 const Termsofuse = lazy(() => import("../page/About-This-Site/Termsofuse"))
-const SearchPage = lazy(() => import("../components/SearchPage/SearchPage"))
-const Pgproduct = lazy(() => import("../components/product/Pg-product"))
 
+const Pgproduct = lazy(() => import("../components/product/Pg-product"))
+const AdminCoupons = lazy(() => import("../components/admin/AdminCoupons"))
+const AdminReviews = lazy(() => import("../components/admin/AdminReviews"))
 
 function App() {
 
@@ -68,6 +69,8 @@ function App() {
                      <Route path="/admin/shipping" element={<AdminRoute><AdminShipping /></AdminRoute>} />
             <Route path="/admin/products/new" element={<AdminRoute><AdminProductForm /></AdminRoute>} />
             <Route path="/admin/products/:id" element={<AdminRoute><AdminProductForm /></AdminRoute>} />
+            <Route path="/admin/coupons" element={<AdminRoute><AdminCoupons /></AdminRoute>} />
+            <Route path="/admin/reviews" element={<AdminRoute><AdminReviews /></AdminRoute>} />
             <Route path="/" element={<Home />} />
             <Route path="/order-details" element={<OrderDetails />} />
             <Route path="/like" element={<Like />} />
@@ -89,7 +92,7 @@ function App() {
             <Route path="/ShippingDelivery" element={<ShippingDelivery />} />
             <Route path="/Temsconditions" element={<Temsconditions />} />
             <Route path="/Termsofuse" element={<Termsofuse />} />
-            <Route path="/search-page" element={<SearchPage />} />
+           
             {/* login pags */}
             <Route path="/login" element={<Login/>} />
             <Route path="/CreateAccount" element={<CreateAccount/>} />

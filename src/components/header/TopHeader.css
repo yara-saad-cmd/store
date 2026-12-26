@@ -119,26 +119,45 @@ header {
   color: var(--min-color);
 }
 
+.icon-header .icon-home{
+  display: none;
+}
+
 /* الشاشات الصغيرة (الموبايل): لازم تيجي بعد القواعد الأساسية لتتغلب عليها */
 @media only screen and (max-width: 480px) {
   .logo {
     width: 90px;
   }
 
-  .desktop-search {
-    display: none; /* إخفاء شريط البحث في الموبايل */
+  /* .desktop-search {
+    display: none; إخفاء شريط البحث في الموبايل 
   }
 
   .mobile-search-icon {
-    display: block; /* إظهار أيقونة البحث في الموبايل */
-  }
+    display: block;  إظهار أيقونة البحث في الموبايل 
+  } */
 
   .top-header .icon-header {
-    gap: 15px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    z-index: 100;
+    background-color:var(--min-pg);
+    padding: 10px;
+    
   }
+  
 
   .top-header .icon-header .login-link {
     font-size: 12px;
+  }
+
+
+  .icon-header .icon-home{
+    display: flex;
   }
 }
 

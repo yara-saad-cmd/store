@@ -11,7 +11,13 @@ import { ContextCart } from '../../components/context/contextcart'
 import useCartStatus from '../../components/context/useCartStatus'
 import { withLivePrice } from '../../components/utils/pricing'
 import Footer from '../../components/footer/footer'
+import CouponBox from '../../components/couponbox/CouponBox'
+import { siteInfo } from '../../components/siteInfo'
 // لو العميلة مجتش من العربة (فتحت الرابط مباشرة) نرجّعها للعربة
+
+
+
+
 const cameFromCart = () => {
   try {
     return sessionStorage.getItem("stepDetails") === "1"
@@ -95,15 +101,20 @@ function OrderDetails() {
                 <div className="maseg">
                  
                  
-                <textarea
-                    className='masegs'
-                    placeholder='ملاحظة للبائع (اختياري)'
-                    value={note}
-                    onChange={handleNoteChange}
-                    maxLength={500}
-                  ></textarea>
-                </div>
-              </div>
+                 <textarea
+                     className='masegs'
+                     placeholder='ملاحظة للبائع (اختياري)'
+                     value={note}
+                     onChange={handleNoteChange}
+                     maxLength={500}
+                   ></textarea>
+                 </div>
+                  <div className="coupon">
+
+                      {siteInfo.payment.coupons && <CouponBox />}
+                  </div>
+                
+               </div>
 
 
 

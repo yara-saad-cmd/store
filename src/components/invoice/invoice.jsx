@@ -27,6 +27,19 @@ const getSavedGovernorate = () => {
   }
 }
 
+// الخصم المعروض للكوبون المطبّق في صفحة تفاصيل الطلب (للعرض بس، السيرفر هو المرجع)
+const getCouponDiscount = () => {
+  try {
+    const saved = sessionStorage.getItem("appliedCoupon")
+    if (!saved) return 0
+    const discount = Number(JSON.parse(saved)?.discount)
+    return Number.isFinite(discount) && discount > 0 ? discount : 0
+  } catch (error) {
+    console.error("خطأ في قراءة الكوبون:", error)
+    return 0
+  }
+}
+
 function Invoice({ layout, blocked = false }) {
   const { cartItems } = useContext(ContextCart)
 
@@ -34,6 +47,14 @@ function Invoice({ layout, blocked = false }) {
   const [live, setLive] = useState({})
   const [shippingFee, setShippingFee] = useState(null)
   const [governorate, setGovernorate] = useState(getSavedGovernorate)
+  const [couponDiscount, setCouponDiscount] = useState(getCouponDiscount)
+
+  // لما العميلة تطبّق الكوبون أو تشيله نقرا الخصم من جديد
+  useEffect(() => {
+    const handleCouponChanged = () => setCouponDiscount(getCouponDiscount())
+    window.addEventListener("couponChanged", handleCouponChanged)
+    return () => window.removeEventListener("couponChanged", handleCouponChanged)
+  }, [])
 
   // لما العميلة تحفظ بيانات الشحن (UserData.jsx) نقرا المحافظة من جديد
   useEffect(() => {
@@ -136,8 +157,9 @@ function Invoice({ layout, blocked = false }) {
   const hasDiscount = discountAmount > 0
 
   const hasShipping = shippingFee !== null
-  const totalPrice = subtotal + (hasShipping ? shippingFee : 0)
-
+  // الكوبون بيظهر بعد صفحة العربة بس، والخصم ما يعدّيش الإجمالي الفرعي
+  const appliedDiscount = layout === "cart" ? 0 : Math.min(couponDiscount, subtotal)
+  const totalPrice = subtotal - appliedDiscount + (hasShipping ? shippingFee : 0)
   return (
     <div className="invoice">
            <p className="title">الفاتورة</p>
@@ -155,6 +177,12 @@ function Invoice({ layout, blocked = false }) {
             الإجمالي الفرعي:<span>{subtotal.toFixed(2)}</span>
             </h4>
           </>
+        )}
+
+{appliedDiscount > 0 && (
+          <h4 className="pordr">
+            خصم الكوبون:<span>- {appliedDiscount.toFixed(2)}</span>
+          </h4>
         )}
 
         <h4>

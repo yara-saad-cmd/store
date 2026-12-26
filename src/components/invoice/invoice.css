@@ -38,8 +38,8 @@
    display: inline-flex;
    align-items: center;
    justify-content: center;
-   box-sizing: border-box;
-   height: 35px;
+   min-height: 35px;
+   padding: 4px 8px;
    font-size: 15px;
    width: 90%;
    margin: 20px 10px 20px 10px;

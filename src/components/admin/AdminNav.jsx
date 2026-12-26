@@ -11,6 +11,8 @@ export default function AdminNav() {
       <NavLink to="/admin/products" className={getClassName}>المنتجات</NavLink>
       <NavLink to="/admin/categories" className={getClassName}>الأقسام</NavLink>
       <NavLink to="/admin/shipping" className={getClassName}>الشحن</NavLink>
+      <NavLink to="/admin/coupons" className={getClassName}>الكوبونات</NavLink>
+      <NavLink to="/admin/reviews" className={getClassName}>التقييمات</NavLink>
     </nav>
   )
 }

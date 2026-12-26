@@ -40,7 +40,7 @@
   
   .btm-header .container:hover {
     scrollbar-width: thin;
-    scrollbar-color: var(--border-color) var( --min-pg2);
+    scrollbar-color: var(--border-color) var(--min-pg2);
     
   }
   
@@ -60,7 +60,7 @@
   .btm-header .container .btm-nav span a {
     text-decoration: none;
     color: var(--text-color-2);
-    background-color: var( --bottm-nav);
+    background-color: var(--bottm-nav);
     font-weight: 500;
     padding: 6px 12px;
     border-radius: 25px;

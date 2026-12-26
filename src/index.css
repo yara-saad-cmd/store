@@ -7,6 +7,7 @@
 :root{
   /* ===== الألوان الأساسية (كما هي) ===== */
   --min-color:#743206;
+  --min-color2:#ff9100;
   --min-pg:#f0f0f0;
   --min-pg2:#ffdede;
   --bottms-color:#444444;
@@ -64,6 +65,7 @@ body{
   background-color:var(--min-pg);
   font-family:"Tajawal", sans-serif;
   direction:rtl;
+  
 }
 
 img{ width:100%; }
@@ -143,3 +145,7 @@ hr{                      /* كانت في Pg-product.css */
 .status-message{ text-align:center; padding:60px 20px; }
 .status-message h2{ margin-bottom:15px; }
 .status-message a{ color:var(--min-color); font-weight:700; }
+
+
+
+

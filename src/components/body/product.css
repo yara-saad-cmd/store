@@ -21,7 +21,7 @@
   display:grid;
   grid-template-columns:repeat(var(--cols), minmax(0, 1fr));
   gap:8px;
-  margin-bottom:30px;
+  margin-bottom:50px;
 }
 
  
@@ -272,7 +272,7 @@
   font-size: 13px;
   font-weight: bold;
   color: var(--white-color);
-  background-color: var(--min-color);
+  background-color: var(--min-color2);
   border-radius: 4px;
 }
 

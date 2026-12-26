@@ -1,0 +1,57 @@
+.coupon-box {
+    margin: 15px;
+  }
+  
+  
+  
+  .coupon-box .coupon-row,
+  .coupon-box .coupon-applied {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .coupon-box .coupon-applied {
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  
+  .coupon-box .coupon-input {
+    flex: 1;
+    min-width: 0;
+    border-radius: 10px;
+    padding: 3px 8px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+  }
+  
+  .coupon-box .coupon-apply,
+  .coupon-box .coupon-remove {
+    min-height: 30px;
+    padding: 3px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .coupon-box .coupon-apply {
+    color: var(--white-color);
+    background-color: var(--min-color);
+  }
+  
+  .coupon-box .coupon-remove {
+    color: var(--white-color);
+    background-color: var(--danger-bright);
+  }
+  
+  .coupon-box .coupon-apply:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .coupon-box .coupon-hint {
+    font-size: 13px;
+    color: var(--text-muted, #777);
+  }

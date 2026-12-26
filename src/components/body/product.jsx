@@ -8,10 +8,10 @@ import { ContextCart } from "../context/contextcart";
 import { FaCheck } from "react-icons/fa6";
 import toast from 'react-hot-toast';
 import PriceValue from "../utils/PriceValue";
+import { getQuickOptions } from "../utils/productOptions";
 
 
-
-function Product({ products, title, isLikePage = false }){
+function Product({ products, title, isLikePage = false, showAll = false }){
   
   const allProducts = Array.isArray(products)
     ? products
@@ -27,14 +27,14 @@ function Product({ products, title, isLikePage = false }){
       <ProductLayout title={title || "المنتجات"}>
 
         {allProducts && allProducts.length > 0 ? (
-          allProducts.slice(0, visibleCount).map((item) => {
+        (showAll ? allProducts : allProducts.slice(0, visibleCount)).map((item) => {
 
             // نحسب المقاس واللون بنفس الطريقة المستخدمة في باقي الموقع:
             // لو العنصر جاي من المفضلة وعنده مقاس/لون محدد، نستخدمه زي ما هو.
             // لو منتج عادي من الرئيسية، نستخدم أول مقاس/لون حقيقي للمنتج (أو فاضي لو مفيش).
-            const itemSize = item.selectedSize ?? (item.sizes?.[0] || "");
-            const itemColor = item.selectedColor ?? (item.colors?.[0] || "");
-
+            const quick = getQuickOptions(item);
+            const itemSize = item.selectedSize ?? quick.size;
+            const itemColor = item.selectedColor ?? quick.color;
             const incart = cartItems.some(
               (i) =>
                 i.id === item.id &&
@@ -42,7 +42,7 @@ function Product({ products, title, isLikePage = false }){
                 (i.selectedColor || "") === itemColor
             );
 
-            const outOfStock = item.availability !== "متوفر";
+            const outOfStock = quick.unavailable;
 
             const handleAddToCart = () => {
               if (outOfStock) return;
@@ -134,7 +134,7 @@ function Product({ products, title, isLikePage = false }){
 
       </ProductLayout>
 
-      {visibleCount < allProducts.length && (
+      {!showAll && visibleCount < allProducts.length && (
         <button className="load-more" onClick={() => setVisibleCount(prev => prev + 16)}>
           ... عرض المزيد 
         </button>

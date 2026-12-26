@@ -1,22 +1,5 @@
 
 
-.all-content{
-    flex: 1; 
- }
-
-
-.pg-title {
-   width: 100%;
-    margin-top: 40px;
-    padding: 30px 8px 8px 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    font-weight: 600;
-    
-}
-
 .pg-cart .cart {
     display: flex;
    
@@ -78,19 +61,27 @@
     
 }
 .pg-cart .cart .item-cart .Content{
-    margin: 0 15px 0 15px;
+    margin: 0 15px;
     display: flex;
     justify-content: space-between;
-    width: 100%;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+.pg-cart .cart .item-cart .prudact-details{
+    flex: 1;
+    min-width: 0;
+}
+.pg-cart .cart .item-cart .img-name,
+.pg-cart .cart .prdact .plus-and-mynas{
+    flex-shrink: 0;
 }
 .pg-cart .cart .Content .name-prudact{
-    max-width: 200px;
+    max-width: 100%;
     white-space: nowrap;
     font-size: 20px;
     overflow: hidden;
     text-overflow: ellipsis;
-   
-    
 }
  .pg-cart .cart .item-cart .Content .size select{
     width: 80px;
@@ -197,17 +188,7 @@ color: var(--danger);
     background-color: var(--white-color);
 }
 
-.pg-cart .cart .invoice-area .the-invoice .pordr{
-    border-bottom: solid 1px var(--border-color);
-  
-}
 
-.pg-cart .cart .invoice-area .cach-area{
-    background-color: var(--white-color);
-    height: 100px;
-    padding: 5px;
-    margin-top: 10px;
-}
  /*no-goods*/
  .no-goods{
   
@@ -253,85 +234,50 @@ color: var(--danger);
   }
 
 
-
- /*no-goods*/
- @media only screen and (min-width: 999px) and (max-width: 1200px){
-    .pg-cart .cart .Content .name-prudact{
-        max-width: 150px;
-    }
- }  
-
-
-
- @media (max-width: 1000px) {
+  @media (max-width: 1000px) {
     .pg-cart .cart {
-        flex-direction: column; /* تحويل العناصر لتصبح فوق بعضها */
+        flex-direction: column;
     }
 
-    .pg-cart .cart .cart-goods, 
+    .pg-cart .cart .cart-goods,
     .pg-cart .cart .invoice-area {
-        width: 100%; /* العرض كامل في الشاشات الصغيرة */
+        width: 100%;
     }
 
     .pg-cart .cart .invoice-area {
-        position: static; /* إلغاء التثبيت في الموبايل لسهولة التصفح */
+        position: static;
         margin-top: 20px;
     }
-    .pg-cart .cart .Content .name-prudact{
-        max-width: 300px;
-    }
 }
 
-
-
-
-
-@media (max-width: 700px){
-    .pg-cart .cart .Content .name-prudact{
-        max-width: 100px;
-    }
-    
-   
-
-}
-@media (max-width: 535px){
-    .pg-cart .cart .item-cart .Content{
+@media (max-width: 530px) {
+    .pg-cart .cart .cart-goods .item-cart {
         flex-direction: column;
-
-       margin: 0;
-
-        .name-prudact{
-            font-size: 18px;
-        }
-        .color-item{
-            font-size: 15px;
-        }
-
+        align-items: center;
     }
 
-
-    .pg-cart .cart .cart-goods .item-cart{
-        min-height:190px;
+    .pg-cart .cart .cart-goods .item-cart .img-name {
+        width: 100%;
+        height: 200px;
     }
-   
 
-    /* .pg-cart .cart .cart-goods .item-cart .img-name Link img{
-        object-fit: cover; 
-    object-position: center;
-    } */
-
-    .pg-cart .cart .prdact .plus-and-mynas{
-        width: 135px;
-    }
-}
-@media (max-width: 330px){
-    .pg-cart .cart .cart-goods .item-cart{
+    .pg-cart .cart .item-cart .Content {
+        flex: none;
         flex-direction: column;
-          align-items: center;
-          min-height:280px; 
+        width: 100%;
+        margin: 15px 0 0;
     }
-    .pg-cart .cart .prdact .plus-and-mynas{
+
+    .pg-cart .cart .item-cart .prudact-details {
+        flex: none;
+        width: 100%;
+    }
+
+    .pg-cart .cart .Content .name-prudact {
+        font-size: 18px;
+    }
+
+    .pg-cart .cart .prdact .plus-and-mynas {
         width: 100%;
     }
 }
-

@@ -2,6 +2,7 @@ import { useContext, useMemo, useState } from "react";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { FaRegTrashCan } from "react-icons/fa6";
 import { FiHeart } from "react-icons/fi";
+import { IoIosStar } from "react-icons/io";
 import { TbShoppingCart } from "react-icons/tb";
 import { Link } from "react-router-dom";
 import { ContextCart } from "../context/contextcart";
@@ -20,6 +21,8 @@ export default function CartItem({
   onColorChange,
   encart,
   outOfStock = false,
+  unavailableSizes = [],
+  unavailableColors = [],
   HandleAddToCart,
   removelike,
   AddToLike,
@@ -249,7 +252,15 @@ const handleColorClick = (color) => {
 
       <div className="Content">
         <div className="prudact-details">
-          <h3 className="name-prudact">{item?.title}</h3>
+          
+{layout === "goods" && item?.rating_count > 0 && (
+  <p className="product-rating">
+    <IoIosStar />
+    <strong>{Number(item.rating).toFixed(1)}</strong>
+    <span>({item.rating_count} تقييم)</span>
+  </p>
+)}
+        <h3 className="name-prudact">{item?.title}</h3>
 
           {layout === "goods" && item?.description && <p>{item.description}</p>}
 
@@ -266,14 +277,16 @@ const handleColorClick = (color) => {
                 اللون : <span>{selectedColor}</span>
               </h3>
               <div className="colors">
-                {colorsList.map((color) => {
+              {colorsList.map((color) => {
                   const active = selectedColor === color;
+                  const gone = unavailableColors.includes(color);
                   return (
                     <button
                       type="button"
                       key={color}
-                      aria-label={`اختيار اللون ${color}`}
-                      className={`color-square-option ${active ? "active" : ""}`}
+                      aria-label={gone ? `اللون ${color} غير متاح` : `اختيار اللون ${color}`}
+                      className={`color-square-option ${active ? "active" : ""} ${gone ? "unavailable" : ""}`}
+                      disabled={gone}
                       onClick={() => handleColorClick(color)}
                     >
                       <span className="color-square">{color}</span>
@@ -298,14 +311,16 @@ const handleColorClick = (color) => {
                 المقاس : <span>{selectedSize}</span>
               </h3>
               <div className="sizes">
-                {sizesList.map((size) => {
+              {sizesList.map((size) => {
                   const active = selectedSize === size;
+                  const gone = unavailableSizes.includes(size);
                   return (
                     <button
                       type="button"
                       key={size}
-                      aria-label={`اختيار المقاس ${size}`}
-                      className={`size-box ${active ? "active" : ""}`}
+                      aria-label={gone ? `المقاس ${size} غير متاح` : `اختيار المقاس ${size}`}
+                      className={`size-box ${active ? "active" : ""} ${gone ? "unavailable" : ""}`}
+                      disabled={gone}
                       onClick={() => handleSizeClick(size)}
                     >
                       <span className="span-size">{size}</span>

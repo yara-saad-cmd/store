@@ -18,7 +18,7 @@ import { supabase } from "../../supabaseClient";
 import { ContextCart } from "../../components/context/contextcart";
 import useCartStatus from "../../components/context/useCartStatus";
 import { siteInfo } from "../../components/siteInfo";
-const { visa: visaEnabled, coupons: couponsEnabled } = siteInfo.payment;
+const { visa: visaEnabled } = siteInfo.payment;
 
 
 // القاعدة بترجّع كود ثابت، والرسالة اللي بتظهر للعميلة بتتكتب هنا ونقدر نغيّرها براحتنا
@@ -27,6 +27,14 @@ const ORDER_ERRORS = {
   limit_total: "حدث مشكله حاول بعد قليل",
   item_unavailable: "أحد المنتجات التي طلبتها غير متاحة",
   item_out_of_stock: "أحد المنتجات التي طلبتها غير متوفر حالياً",
+  coupon_invalid: "كود الخصم غير صحيح",
+  coupon_expired: "كود الخصم منتهي الصلاحية",
+  coupon_exhausted: "كود الخصم وصل للحد الأقصى من الاستخدامات",
+  coupon_used: "لقد استخدمت كود الخصم هذا من قبل",
+  coupon_min_order: "قيمة الطلب أقل من الحد الأدنى لهذا الكود",
+  limit_coupon: "محاولات كثيرة لكود الخصم، حاول لاحقاً",
+  payment_unavailable: "طريقة الدفع هذه غير متاحة حالياً",
+  item_option_unavailable: "المقاس أو اللون اللي اخترته لأحد المنتجات لم يعد متاحاً",
 };
 
 const getOrderErrorMessage = (error) => {
@@ -41,6 +49,27 @@ const cameFromDetails = () => {
   } catch (error) {
     console.error("خطأ في قراءة علامة الخطوة:", error);
     return true; // لو التخزين مش شغال منقفلش عليها الطريق
+  }
+};
+
+// الكوبون المطبّق في صفحة تفاصيل الطلب. بنبعت الكود بس، والسيرفر هو اللي بيحسب الخصم
+const getAppliedCouponCode = () => {
+  try {
+    const saved = sessionStorage.getItem("appliedCoupon");
+    if (!saved) return null;
+    const parsed = JSON.parse(saved);
+    return typeof parsed?.code === "string" && parsed.code ? parsed.code : null;
+  } catch (error) {
+    console.error("خطأ في قراءة الكوبون:", error);
+    return null;
+  }
+};
+
+const clearAppliedCoupon = () => {
+  try {
+    sessionStorage.removeItem("appliedCoupon");
+  } catch (error) {
+    console.error("فشل مسح الكوبون:", error);
   }
 };
 
@@ -122,7 +151,7 @@ function Payment() {
       }));
 
       // استدعاء واحد: الطلب ومنتجاته بيتسجلوا مع بعض أو مفيش حاجة بتتسجل
-      const { data: newOrderId, error: orderError } = await supabase.rpc(
+      const { data: result, error: orderError } = await supabase.rpc(
         "create_order_with_items",
         {
           order_data: {
@@ -133,6 +162,7 @@ function Payment() {
             address: userData.address,
             payment_method: selectedMethod,
             note: getSavedNote().trim() || null,
+            coupon_code: getAppliedCouponCode(),
           },
           items: orderItemsPayload,
         }
@@ -141,14 +171,26 @@ function Payment() {
       if (orderError) {
         console.error("خطأ في إنشاء الطلب:", orderError);
         toast.error(getOrderErrorMessage(orderError), { duration: 4000 });
-
+        
         // منتج اتخفى أو خلص: نرجّعها للعربة عشان الفحص هناك يوريها أنهي منتج
         const code = orderError?.hint || orderError?.message || "";
-        if (code === "item_unavailable" || code === "item_out_of_stock") {
+        if (code === "item_unavailable" || code === "item_out_of_stock" || code === "item_option_unavailable") {
           navigate("/cart", { replace: true });
         }
         return;
       }
+
+      // أخطاء الكوبون بترجع في النتيجة نفسها: نمسح الكوبون ونرجّعها لصفحة التفاصيل
+      if (!result?.ok) {
+        console.error("رفض الكوبون:", result);
+        clearAppliedCoupon();
+        toast.error(getOrderErrorMessage({ hint: result?.error }), { duration: 4000 });
+        navigate("/order-details", { replace: true });
+        return;
+      }
+
+      const newOrderId = result.order_id;
+
       try {
         localStorage.removeItem("orderNote");
       } catch (error) {
@@ -157,6 +199,7 @@ function Payment() {
       try {
         sessionStorage.removeItem("stepDetails");
         sessionStorage.removeItem("stepPayment");
+        sessionStorage.removeItem("appliedCoupon");
       } catch (error) {
         console.error("فشل مسح علامات الخطوات:", error);
       }
@@ -283,24 +326,6 @@ function Payment() {
                 </div>
 
                 <div className="Coupon">
-                {couponsEnabled && (
-                    <>
-                      <p className="text">
-                        كود الخصم الخاص بك
-                      </p>
-
-                      <div className="coupon-input">
-                        <input placeholder="كود الخصم" />
-
-                        <button
-                          type="button"
-                          className="add"
-                        >
-                          تطبيق
-                        </button>
-                      </div>
-                    </>
-                  )}
                   {selectedMethod ? (
                     <button
                       type="button"
@@ -312,12 +337,12 @@ function Payment() {
                     </button>
                   ) : (
                     <button
-                      type="button"
-                      className="btn-submit-order btn-disabled"
-                      disabled
-                    >
-                      اختر طريقة الدف للمتابع
-                    </button>
+                    type="button"
+                    className="btn-submit-order"
+                    disabled
+                  >
+                    اختر طريقة الدفع للمتابعة
+                  </button>
                   )}
                 </div>
               </div>

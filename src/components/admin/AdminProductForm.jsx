@@ -56,6 +56,9 @@ function AdminProductForm() {
   const [isProcessing, setIsProcessing] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [formError, setFormError] = useState('')
+ 
+  const [unavailableSizes, setUnavailableSizes] = useState([])
+  const [unavailableColors, setUnavailableColors] = useState([])
 
   const fileInputRef = useRef(null)
   const imagesRef = useRef([])
@@ -120,6 +123,10 @@ function AdminProductForm() {
             keywords: (product.keywords || []).join(', '),
             isHidden: Boolean(product.is_hidden),
           })
+          setOriginalHadColors((product.colors || []).length > 0)
+          setOriginalHadSizes((product.sizes || []).length > 0)
+          setUnavailableSizes(product.unavailable_sizes || [])
+          setUnavailableColors(product.unavailable_colors || [])
           setImages((product.images || []).map((url, index) => ({ key: `existing-${index}`, url })))
           setOriginalImages(product.images || [])
         }
@@ -142,6 +149,15 @@ function AdminProductForm() {
     const { name, value, type, checked } = e.target
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
   }
+
+  const toggleUnavailable = (setter, value) => {
+    setter((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
+    )
+  }
+
+  const currentSizes = parseList(form.sizes)
+  const currentColors = parseList(form.colors)
 
   const handleFilesSelected = async (e) => {
     const files = Array.from(e.target.files || [])
@@ -262,6 +278,9 @@ function AdminProductForm() {
         category_id: form.categoryId ? Number(form.categoryId) : null,
         colors: colors.length ? colors : null,
         sizes: sizes.length ? sizes : null,
+        // نحفظ بس القيم اللي لسه موجودة فعلاً في القايمة
+        unavailable_colors: unavailableColors.filter((v) => colors.includes(v)),
+        unavailable_sizes: unavailableSizes.filter((v) => sizes.includes(v)),
         keywords: keywords.length ? keywords : null,
         images: finalUrls,
         is_hidden: form.isHidden,
@@ -456,6 +475,43 @@ function AdminProductForm() {
             <span className="product-form-hint">افصل بين المقاسات بفاصلة. اتركه فارغ لو المنتج من غير مقاسات</span>
           </div>
         </div>
+
+        {currentColors.length > 0 && (
+          <div className="product-form-field">
+            <span className="product-form-label">الألوان غير المتاحة</span>
+            <div className="product-form-options">
+              {currentColors.map((color) => (
+                <label key={color} className="product-form-option">
+                  <input
+                    type="checkbox"
+                    checked={unavailableColors.includes(color)}
+                    onChange={() => toggleUnavailable(setUnavailableColors, color)}
+                  />
+                  <span>{color}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {currentSizes.length > 0 && (
+          <div className="product-form-field">
+            <span className="product-form-label">المقاسات غير المتاحة</span>
+            <div className="product-form-options">
+              {currentSizes.map((size) => (
+                <label key={size} className="product-form-option">
+                  <input
+                    type="checkbox"
+                    checked={unavailableSizes.includes(size)}
+                    onChange={() => toggleUnavailable(setUnavailableSizes, size)}
+                  />
+                  <span>{size}</span>
+                </label>
+              ))}
+            </div>
+            <span className="product-form-hint">علّمي المقاس أو اللون اللي خلص، وهيظهر للعميلة معطّل</span>
+          </div>
+        )}
 
         <div className="product-form-field">
           <label htmlFor="pf-keywords">أسماء بديلة للبحث (اختياري)</label>

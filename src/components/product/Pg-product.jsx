@@ -10,7 +10,7 @@ import TitlePpgPproduct from "./title-pg-product";
 import PageTransition from "../PageTransaction";
 import Footertwo from "../footer/footer2";
 import { supabase } from '../../supabaseClient'; 
-
+import Comments from "./comments"
 // استيراد الكمبوننت الجديد هنا
 import RelatedProducts from "./RelatedProducts"; 
 
@@ -121,6 +121,11 @@ function Pgproduct() {
             AddToCart={AddToCart}
           />
         </div>
+
+        <div className="comments-arya">
+          <Comments productId={goods.id} />
+        </div>
+        
         
         <Footertwo />
       </PageTransition>

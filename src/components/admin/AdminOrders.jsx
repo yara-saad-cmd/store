@@ -258,8 +258,13 @@ function AdminOrders() {
               </div>
 
               <footer className="admin-order-foot">
-                <div className="admin-order-totals">
+              <div className="admin-order-totals">
                   <span>{PAYMENT_LABELS[order.payment_method] || order.payment_method}</span>
+                  {order.coupon_code && (
+                    <span>
+                      كوبون {order.coupon_code}: - {Number(order.discount_amount).toFixed(2)}
+                    </span>
+                  )}
                   <span>
                     الشحن: {order.shipping} | الإجمالي: <strong>{Number(order.total).toFixed(2)} EGP</strong>
                   </span>

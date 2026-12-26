@@ -123,9 +123,11 @@ function UserAccount() {
                   </div>
                 </div>
 
-                <div className="cash-visa">
-                  <Visa />
-                </div>
+                {siteInfo.payment.visa && (
+  <div className="cash-visa">
+    <Visa />
+  </div>
+)}
 
               </div>
 

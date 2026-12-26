@@ -9,14 +9,14 @@ import { Link } from "react-router-dom";
 import Invoice from "../../components/invoice/invoice";
 import CartItem from "../../components/cartItem/CartItem";
 import ImgCartEmpty from "../../img/img-cart-ampty.png"
-import useCartStatus from "../../components/context/useCartStatus"
+import useCartStatus, { variantKey } from "../../components/context/useCartStatus"
 import { withLivePrice } from "../../components/utils/pricing"
 
 // رسايل التنبيه على المنتج، وتقدري تعدليها براحتك
 const PROBLEM_MESSAGES = {
   removed: "هاذا المنتج لم يعد متاحاً، احذفه من العربة للمتابعة",
-  out_of_stock: "هاذا المنتج غير متوفر حالياً، احذفيه من العربة للمتابعة",
-  
+  out_of_stock: "هاذا المنتج غير متوفر حالياً، احذفه من العربة للمتابعة",
+  option_unavailable: "المقاس أو اللون الذي اخترته لم يعد متاحاً  غيره للمتابعة",
 }
 
 
@@ -103,7 +103,7 @@ function Cart() {
                   <div className="prdact">
                   {cartItems.map((item) => {
                       const inlike = likeItems.some((i) => i.id === item.id);
-                      const problem = problems[item.id];
+                      const problem = problems[item.id] || problems[variantKey(item)];
                       return (
                         <div
                           className={`cart-row ${problem ? "has-problem" : ""}`}

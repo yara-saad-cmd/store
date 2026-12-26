@@ -20,9 +20,14 @@ function TitleProductPage({ goods }) {
     ? goods.sizes
     : goods?.available_sizes) || [];
 
-const [selectedSize, setSelectedSize] = useState(
-  goods?.selectedSize || availableSizes[0] || ""
-);
+    const unavailableSizes = goods?.unavailable_sizes || [];
+    const unavailableColors = goods?.unavailable_colors || [];
+  
+    const [selectedSize, setSelectedSize] = useState(
+      goods?.selectedSize ||
+        availableSizes.find((s) => !unavailableSizes.includes(s)) ||
+        ""
+    );
 
   // =========================
   // الألوان
@@ -32,9 +37,11 @@ const [selectedSize, setSelectedSize] = useState(
     goods?.available_colors ||
     [];
 
-  const [selectedColor, setSelectedColor] = useState(
-    goods?.selectedColor || availableColors[0] || ""
-  );
+    const [selectedColor, setSelectedColor] = useState(
+      goods?.selectedColor ||
+        availableColors.find((c) => !unavailableColors.includes(c)) ||
+        ""
+    );
 
   // =========================
   // الكمية
@@ -65,10 +72,26 @@ const [selectedSize, setSelectedSize] = useState(
   // =========================
   // إضافة للعربة
   // =========================
-  const outOfStock = goods?.availability !== "متوفر";
+   // لو كل المقاسات أو كل الألوان غير متاحة، المنتج مينفعش يتطلب
+   const allSizesGone =
+   availableSizes.length > 0 &&
+   availableSizes.every((s) => unavailableSizes.includes(s));
+ const allColorsGone =
+   availableColors.length > 0 &&
+   availableColors.every((c) => unavailableColors.includes(c));
+
+ const outOfStock =
+   goods?.availability !== "متوفر" || allSizesGone || allColorsGone;
 
   const HandleAddToCart = () => {
     if (outOfStock) return;
+    if (
+      unavailableSizes.includes(selectedSize) ||
+      unavailableColors.includes(selectedColor)
+    ) {
+      toast.error("الاختيار ده غير متاح، اختاري مقاس أو لون تاني");
+      return;
+    }
     const productWithDetails = {
       ...goods,
       selectedSize,
@@ -126,6 +149,8 @@ const [selectedSize, setSelectedSize] = useState(
         inlike={inlike}
         encart={encart}
         outOfStock={outOfStock}
+        unavailableSizes={unavailableSizes}
+        unavailableColors={unavailableColors}
         HandleAddToCart={HandleAddToCart}
         onLike={handleAddToLike}
         onSizeChange={handleSizeChange}

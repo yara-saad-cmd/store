@@ -1,5 +1,5 @@
 .pg-prosact .title-items {
-  width: 40%;
+  width: 39%;
   padding: 0 10px 10px 10px;
 }
 
@@ -349,4 +349,40 @@
   .pg-prosact .title-items .prudact-details .price {
     font-size: 25px;
   }
+}
+
+
+
+
+
+
+.pg-prosact .title-items .prudact-details .product-rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.pg-prosact .title-items .prudact-details .product-rating svg {
+  color: #f5a623;
+  font-size: 20px;
+}
+
+.pg-prosact .title-items .prudact-details .product-rating strong {
+  color: var(--text-color-1);
+}
+
+.pg-prosact .title-items .prudact-details .product-rating span {
+  color: var(--text-color-2);
+  font-size: 14px;
+}
+
+
+
+.size-box.unavailable,
+.color-square-option.unavailable {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: line-through;
 }

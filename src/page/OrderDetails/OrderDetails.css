@@ -2,7 +2,7 @@
 
 /* تم تصحيح الباغ هنا: كان .pg-ordar-details.all-content بدون مسافة */
 .pg-ordar-details .all-content {
-    flex: 1;
+  
     padding: 20px 0;
 }
 
@@ -95,12 +95,21 @@
     padding: 10px;
     margin: 10px 0;
     height: fit-content;
+
+    
+}
+.data-ordar-and-user  .coupon {
+    background-color: var(--white-color);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 10px 0;
+  
 }
 
 .data-ordar-and-user .maseg .masegs {
     min-width: 100%;
     max-width: 100%;
-    box-sizing: border-box;
+  
     padding: 10px;
     margin: 10px 0;
     border-radius: 10px;
@@ -108,34 +117,6 @@
     font-family: inherit;
 }
 
-.data-ordar-and-user .maseg .time {
-    display: flex;
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-.data-ordar-and-user .maseg .time .time-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex: 1 1 auto;
-    white-space: nowrap;
-    margin-top: 10px;
-}
-
-.data-ordar-and-user .maseg .time .time-group label {
-    flex-shrink: 0;
-    margin: 5px 10px;
-}
-
-.data-ordar-and-user .maseg .time .time-group input.masegs-time {
-    flex-grow: 1;
-    min-width: 120px;
-    margin: 0;
-    padding: 5px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-}
 /*maseg*/
 
 @media (max-width: 930px) {
@@ -143,9 +124,6 @@
         flex-direction: column;
     }
 
-    .pg-ordar-details .details .invoice {
-        margin-top: 0;
-    }
 
     .pg-ordar-details .item-cart {
         width: 100px;

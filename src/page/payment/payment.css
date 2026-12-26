@@ -1,7 +1,4 @@
 
-.all-payment {
-  flex: 1;
-}
 .pg-cash .all-content {
   display: flex;
   gap: 20px;
@@ -151,27 +148,7 @@
     margin-bottom: 15px;
   }
 
-  .coupon-input {
-    display: flex;
-    justify-content: space-between;
-  }
-
-  .coupon-input input {
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 3px;
-    margin-left: 10px;
-    width: 80%;
-  }
-
-  .coupon-input .add {
-    background-color: var(--min-color);
-    color: var(--white-color);
-    padding: 3px;
-    border-radius: 10px;
-    width: 30%;
-    cursor: pointer;
-  }
+  
   .btn-submit-order {
     background-color: var(--min-color);
     width: 100%;
@@ -214,7 +191,7 @@
     }
   }
 }
-.btn-submit-order.btn-disabled{
-   opacity:.5;
-    cursor:not-allowed;
-   }
+.pg-cash .all-content .Coupon .btn-submit-order:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

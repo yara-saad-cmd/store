@@ -8,7 +8,8 @@ import "./TopHeader.css"
 import { ContextCart } from "../context/contextcart"
 import { AuthContext } from "../context/AuthContext"
 import Search from './search';
-import { IoSearch } from 'react-icons/io5';
+import { IoHomeOutline, IoSearch } from 'react-icons/io5';
+import { AiOutlineHome } from 'react-icons/ai';
 
 function TopHeader() {
 
@@ -40,21 +41,31 @@ function TopHeader() {
 
         <div className="icon-header">
 
-          <button
+          {/* <button
             type="button"
             className="icon-1 mobile-search-icon"
             onClick={() => navigate("/search-page")}
             aria-label="البحث"
           >
             <IoSearch />
-          </button>
+          </button> */}
 
-          <div className="icon-1">
+
+          <div className="icon-1 icon-home">
+            <Link to="/">
+            <IoHomeOutline />
+            </Link>
+          </div>
+
+         
+
+ <div className="icon-1">
             <Link to="/like">
               <FiHeart />
               <span className='count'>{likeItems.length}</span>
             </Link>
           </div>
+         
 
           <div className="icon-1">
             <Link to="/cart">
@@ -65,9 +76,12 @@ function TopHeader() {
             </Link>
           </div>
 
-          <div className="icon-1">
+         
+
+ <div className="icon-1">
             {accountLink}
           </div>
+         
 
         </div>
       </div>

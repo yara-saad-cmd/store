@@ -176,7 +176,7 @@ function Search() {
                                 role="option"
                                 id={`search-option-${index}`}
                                 aria-selected={activeIndex === index}
-                                className={`your-class suggestion-item ${activeIndex === index ? 'active' : ''}`}
+                                className={`suggestion-item ${activeIndex === index ? 'active' : ''}`}
                                 onMouseDown={() => executeSearch(item.title)}
                             >
                                 {item.image && (

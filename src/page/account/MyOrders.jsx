@@ -40,7 +40,7 @@ function MyOrders() {
     (from) =>
       supabase
         .from('orders')
-        .select('id, created_at, status, payment_method, subtotal, shipping, total, order_items(id, product_title, selected_size, selected_color, quantity, price)', { count: 'exact' })
+        .select('id, created_at, status, payment_method, subtotal, shipping, total, coupon_code, discount_amount, order_items(id, product_title, selected_size, selected_color, quantity, price)', { count: 'exact' })
         .eq('user_id', userId)
         .order('created_at', { ascending: false })
         .range(from, from + PAGE_SIZE - 1),
@@ -160,6 +160,11 @@ function MyOrders() {
 
               <footer className="my-order-foot">
                 <span>{PAYMENT_LABELS[order.payment_method] || order.payment_method}</span>
+                {order.coupon_code && (
+                  <span>
+                    كوبون {order.coupon_code}: - {Number(order.discount_amount).toFixed(2)}
+                  </span>
+                )}
                 <span>
                   الشحن: {order.shipping} | الإجمالي: <strong>{Number(order.total).toFixed(2)} EGP</strong>
                 </span>

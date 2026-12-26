@@ -1,14 +1,20 @@
 /* عناوين صفحات الأدمن */
 .admin-orders-title,
 .admin-products-title,
-.product-form-title{ margin:20px 0 15px; }
+.product-form-title,
+.admin-add-product,
+.admin-coupons-title,
+.admin-reviews-title{
+   margin:20px 0 20px; 
+  }
 
 /* رسائل (تحميل / خطأ / فاضي) */
 .admin-orders-message,
 .admin-products-message,
 .admin-categories-message,
 .admin-shipping-message,
-.product-form-message{ text-align:center; padding:40px 0; }
+.product-form-message,
+.admin-coupons-message{ text-align:center; padding:40px 0; }
 /* الفلاتر */
 .admin-orders-filters,
 .admin-products-filters{
